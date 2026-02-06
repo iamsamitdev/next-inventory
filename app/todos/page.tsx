@@ -4,6 +4,9 @@ type Todo = {
   completed: boolean
 }
 
+// บอก Next.js ว่าหน้านี้ต้อง render ตอน runtime (ไม่ prerender ตอน build)
+export const dynamic = 'force-dynamic'
+
 async function getTodos() {
   const res = await fetch("https://jsonplaceholder.typicode.com/todos?_limit=10", {
     next: { revalidate: 60 }, // ⏱️ Cache 60 วินาที แล้ว Revalidate
